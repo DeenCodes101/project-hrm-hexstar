@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evaluate employee performance with ratings, charts, and evaluation forms">
+  <title>Performance Management | HexStarHR Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-star"></i> HexStarHR
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="employees.html" class="nav-link">Employees</a></li>
+        <li><a href="recruitment.html" class="nav-link">Recruitment</a></li>
+        <li><a href="attendance.html" class="nav-link">Attendance</a></li>
+        <li><a href="performance.html" class="nav-link active">Performance</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Performance Management</h1>
+      <p>Evaluate, track, and improve employee performance</p>
+    </div>
+  </header>
+
+  <!-- ========== PERFORMANCE CHARTS (Progress Bars) ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Performance Overview</h2>
+        <p>Visual representation of employee performance ratings</p>
+      </div>
+
+      <div class="card">
+        <div id="progressBarsContainer">
+          <!-- Progress bars are generated dynamically by performance.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PERFORMANCE TABLE ========== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Employee Performance Ratings</h2>
+        <p>Current performance scores and categories for all employees</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Rating</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody id="performanceTableBody">
+            <!-- Rows are generated dynamically by performance.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PERFORMANCE EVALUATION FORM ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Submit Performance Evaluation</h2>
+        <p>Update an employee's performance rating</p>
+      </div>
+
+      <div style="max-width: 600px; margin: 0 auto;">
+        <div class="card">
+          <div class="success-message" id="perfSuccessMsg">
+            <i class="fas fa-check-circle"></i> Performance evaluation submitted successfully!
+          </div>
+
+          <form id="performanceForm" novalidate>
+            <div class="form-group">
+              <label for="perfEmployee">Select Employee *</label>
+              <select id="perfEmployee">
+                <option value="">Choose an employee</option>
+                <option value="EMP001001">Solomon Sebbayor (HR Manager)</option>
+                <option value="EMP001002">Nasaadeen Insah (Software Developer)</option>
+                <option value="EMP001003">Mohammed Aminu (Financial Analyst)</option>
+                <option value="EMP001004">Sarah Koomson (Marketing Specialist)</option>
+                <option value="EMP001005">Belinda Boakye (Operations Manager)</option>
+                <option value="EMP001006">Sarah Koomson (Assistant Financial Analyst)</option>
+                <option value="EMP001007">Grace Ama Boateng (HR Assistant)</option>
+                <option value="EMP001008">David Thompson (Assistant Marketing Specialist)</option>
+                <option value="EMP001009">Bilal Abdul-Rahman (Operations Manager)</option>
+              </select>
+              <div class="error-message" id="perfEmpError">Please select an employee.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="perfRating">Performance Rating (0-100) *</label>
+              <input type="number" id="perfRating" min="0" max="100" placeholder="Enter rating score">
+              <div class="error-message" id="perfRatingError">Please enter a valid rating between 0 and 100.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="perfComments">Evaluation Comments</label>
+              <textarea id="perfComments" placeholder="Add notes about the employee's performance..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-star"></i> Submit Evaluation
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><i class="fas fa-star"></i> HexStarHR</div>
+          <p>Empowering organizations with smart human resource management solutions.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="employees.html">Employees</a></li>
+            <li><a href="recruitment.html">Recruitment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul class="footer-links">
+            <li><i class="fas fa-envelope"></i> info@hexstarhr.com</li>
+            <li><i class="fas fa-phone"></i> +233 (0) 03-911-4000</li>
+            <li><i class="fas fa-map-marker-alt"></i> Okla Street, Kanda<br>Accra, Ghana</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HexStarHR Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+</html>

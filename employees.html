@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage employee records - Register, search, and view employee information">
+  <title>Employee Management | HexStarHR Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-star"></i> HexStarHR
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="employees.html" class="nav-link active">Employees</a></li>
+        <li><a href="recruitment.html" class="nav-link">Recruitment</a></li>
+        <li><a href="attendance.html" class="nav-link">Attendance</a></li>
+        <li><a href="performance.html" class="nav-link">Performance</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Employee Management</h1>
+      <p>Register new employees and manage existing personnel records</p>
+    </div>
+  </header>
+
+  <!-- ========== EMPLOYEE REGISTRATION FORM ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="two-column">
+        <div class="card">
+          <h3><i class="fas fa-user-plus" style="color: #60A3BC; margin-right: 0.5rem;"></i> Register New Employee</h3>
+          <p>Fill in the form below to add a new employee to the system.</p>
+
+          <div class="success-message" id="empSuccessMsg">
+            <i class="fas fa-check-circle"></i> Employee registered successfully!
+          </div>
+
+          <form id="employeeForm" novalidate>
+            <div class="form-group">
+              <label for="empFullName">Full Name *</label>
+              <input type="text" id="empFullName" placeholder="Enter full name">
+              <div class="error-message" id="empNameError">Please enter the employee's full name.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empDepartment">Department *</label>
+                <select id="empDepartment">
+                  <option value="">Select department</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Sales">Sales</option>
+                </select>
+                <div class="error-message" id="empDeptError">Please select a department.</div>
+              </div>
+              <div class="form-group">
+                <label for="empPosition">Position *</label>
+                <input type="text" id="empPosition" placeholder="e.g. Software Developer">
+                <div class="error-message" id="empPosError">Please enter the position.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="empEmail">Email *</label>
+                <input type="email" id="empEmail" placeholder="employee@hexstarhr.com">
+                <div class="error-message" id="empEmailError">Please enter a valid email address.</div>
+              </div>
+              <div class="form-group">
+                <label for="empPhone">Phone Number *</label>
+                <input type="tel" id="empPhone" placeholder="+233 (0) 000-0000">
+                <div class="error-message" id="empPhoneError">Please enter a valid phone number.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Register Employee
+            </button>
+          </form>
+        </div>
+
+        <!-- Employee count info card -->
+        <div class="card" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 1.25rem;">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Employee Database</h3>
+          
+          <p style="margin-top: 1.5rem;">
+            <i class="fas fa-info-circle" style="color: #60A3BC;"></i>
+            Use the search bar below the table to quickly find employees by
+            name, department, or ID.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EMPLOYEE TABLE ========== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Employee Records</h2>
+        <p>View and search all registered employees</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <div class="search-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" id="employeeSearch" placeholder="Search by name, department, position, or ID...">
+        </div>
+      </div>
+
+      <!-- Employee Data Table -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Full Name</th>
+              <th>Department</th>
+              <th>Position</th>
+              <th>Email</th>
+              <th>Phone Number</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody">
+            <!-- Rows are generated dynamically by employees.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><i class="fas fa-star"></i> HexStarHR</div>
+          <p>Empowering organizations with smart human resource management solutions.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="employees.html">Employees</a></li>
+            <li><a href="recruitment.html">Recruitment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul class="footer-links">
+            <li><i class="fas fa-envelope"></i> info@hexstarhr.com</li>
+            <li><i class="fas fa-phone"></i> +233 (0) 03-911-4000</li>
+            <li><i class="fas fa-map-marker-alt"></i> Okla Street, Kanda<br>Accra, Ghana</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HexStarHR Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/employees.js"></script>
+</body>
+</html>

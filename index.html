@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HexStarHR Management System - Streamline your human resource operations">
+  <title>Home | HexStarHR Management System</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <i class="fas fa-star"></i> HexStarHR
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="employees.html" class="nav-link">Employees</a></li>
+        <li><a href="recruitment.html" class="nav-link">Recruitment</a></li>
+        <li><a href="attendance.html" class="nav-link">Attendance</a></li>
+        <li><a href="performance.html" class="nav-link">Performance</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Welcome to HexStarHR</h1>
+        <p>
+          Streamline your organization's human resource operations with our
+          comprehensive management system. Manage employees, track attendance,
+          evaluate performance, and recruit top talent — all in one place.
+        </p>
+        <div class="hero-buttons">
+          <a href="employees.html" class="btn btn-primary">Get Started</a>
+          <a href="about.html" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img
+          src="images/hero-team.webp"
+          alt="Diverse team of men and women of mixed ethnicities collaborating in a modern office"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DASHBOARD STATISTICS ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Dashboard Overview</h2>
+        <p>Real-time insights into your organization's HR metrics</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <h3 id="statEmployees">0</h3>
+            <p>Total Employees</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-building"></i></div>
+          <div class="stat-info">
+            <h3 id="statDepartments">0</h3>
+            <p>Departments</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+          <div class="stat-info">
+            <h3 id="statApplicants">0</h3>
+            <p>New Applicants</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="stat-info">
+            <h3 id="statAttendance">0</h3>
+            <p>Attendance Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES INTRODUCTION ========== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose HexStarHR?</h2>
+        <p>Everything your HR team needs to manage people effectively</p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-id-card"></i></div>
+          <h3>Employee Management</h3>
+          <p>Register, search, and manage employee records with an intuitive interface. Keep all personnel data organized and accessible.</p>
+          <a href="employees.html" class="btn btn-dark btn-sm">Manage Employees</a>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+          <h3>Recruitment</h3>
+          <p>Post job vacancies and accept applications from candidates. Streamline your hiring process from start to finish.</p>
+          <a href="recruitment.html" class="btn btn-dark btn-sm">View Vacancies</a>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-clock"></i></div>
+          <h3>Attendance Tracking</h3>
+          <p>Monitor check-ins, check-outs, and attendance rates. Get summary statistics to identify attendance patterns.</p>
+          <a href="attendance.html" class="btn btn-dark btn-sm">Track Attendance</a>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3>Performance Reviews</h3>
+          <p>Evaluate employee performance with ratings and visual progress bars. Make data-driven decisions about your team.</p>
+          <a href="performance.html" class="btn btn-dark btn-sm">View Performance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><i class="fas fa-star"></i> HexStarHR</div>
+          <p>Empowering organizations with smart human resource management solutions. Built for efficiency, designed for people.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="employees.html">Employees</a></li>
+            <li><a href="recruitment.html">Recruitment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="performance.html">Performance</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul class="footer-links">
+            <li><i class="fas fa-envelope"></i> info@hexstarhr.com</li>
+            <li><i class="fas fa-phone"></i>+233 (0) 03-911-4000</li>
+            <li><i class="fas fa-map-marker-alt"></i> Okla Street, Kanda<br>Accra, Ghana</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HexStarHR Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
